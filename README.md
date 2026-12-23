@@ -111,6 +111,10 @@ npm run dev
 | :---: | :---: |
 | [eunankr](https://github.com/eunankr) | [Marathoner-dev](https://github.com/Marathoner-dev) |
 
+## 조력 및 고문
+
+- 박준성
+
 ## 라이선스
 
 [MIT](LICENSE)
