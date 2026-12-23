@@ -106,7 +106,9 @@ npm run dev
 
 ## 조력 및 고문
 
-- 박준성
+| <img src="https://github.com/junsung0713.png?size=160" alt="" width="80"> |
+| :---: |
+| [박준성](https://github.com/junsung0713) |
 
 ## 라이선스
 
