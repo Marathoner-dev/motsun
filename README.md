@@ -1,14 +1,54 @@
-# 멋선 (MOTSUN)
+<p align="center">
+  <img src="docs/images/hero.png" alt="멋선. 멋진 선배가 되자. 학생총회에 오는 후배의 교통비를 선배가 직접 지원하도록 잇는 오픈소스" width="100%">
+</p>
 
-학생총회에 참석하는 재학생의 교통비 실비를 졸업생이 1:1 직접 송금으로 지원하도록 잇는 웹 서비스입니다.
+<h1 align="center">멋선 MOTSUN</h1>
 
+<p align="center">
+  학생총회에 오는 재학생의 교통비 실비를 졸업생이 1:1 직접 송금으로 지원하도록 잇는 웹 서비스
+</p>
+
+<p align="center">
+  <a href="https://github.com/Marathoner-dev/openmotsun/actions/workflows/ci.yml"><img src="https://github.com/Marathoner-dev/openmotsun/actions/workflows/ci.yml/badge.svg" alt="CI 상태"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-00703E" alt="MIT 라이선스"></a>
+  <img src="https://img.shields.io/badge/Next.js-16-05433A" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/Supabase-Postgres-25895E" alt="Supabase">
+</p>
+
+<p align="center">
+  <a href="#시작하기"><b>시작하기</b></a> ·
+  <a href="AGENTS.md"><b>에이전트 안내</b></a> ·
+  <a href="docs/operations.md"><b>운영 안내</b></a> ·
+  <a href="CHANGELOG.md"><b>변경 기록</b></a>
+</p>
+
+## 화면
+
+| 게시판 | 지원 받기 | 매칭 상세 | 귀가 택시 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/board.png" alt="지원 제안과 요청을 보는 게시판" width="200"> | <img src="docs/images/receive.png" alt="교통비를 입력해 바로 매칭하는 화면" width="200"> | <img src="docs/images/match.png" alt="매칭 확정부터 입금 확인까지의 단계" width="200"> | <img src="docs/images/taxi.png" alt="방향이 비슷한 재학생끼리 모이는 귀가 택시" width="200"> |
+| 제안과 요청을 한눈에 | 교통비만 입력하면 바로 매칭 | 입금 확인까지 단계별로 | 함께 타고 집에 가기 |
+
+화면 속 이름과 금액은 모두 예시입니다.
+
+## 이렇게 이어져요
+
+```mermaid
+flowchart LR
+  A[글쓰기 또는<br>지원 받기] --> B[매칭 확정]
+  B --> C[총회 참석]
+  C --> D[증빙 제출]
+  D --> E[선배가<br>직접 송금]
+  E --> F[입금 확인]
+```
+
+- **돈은 거치지 않습니다.** 선배가 후배 계좌로 직접 보냅니다. 운영자는 받거나 보관하지 않습니다.
+- **로그인 방식이 역할입니다.** 재학생은 학교 이메일 인증번호로, 졸업생은 Google로 로그인합니다.
+- **한도와 권한은 데이터베이스가 지킵니다.** 동시에 신청해도 총 한도와 1인 한도를 넘지 않고, 증빙과 계좌는 매칭된 상대만 봅니다.
+- **선배는 익명을 고를 수 있습니다.** 매칭된 뒤에도 이름이 보이지 않습니다.
+
+> [!NOTE]
 > 멋선은 건국대학교 및 건국대학교 총학생회와 무관하게 개인이 운영하는 비공식 서비스입니다. 운영자는 금전을 수령·보관·중개하지 않으며, 지원은 졸업생과 재학생 사이의 직접 송금으로만 이루어집니다.
-
-- 재학생은 학교 이메일 인증번호로, 졸업생은 Google로 로그인합니다.
-- 글과 신청, 자동 수락, 참석 증빙, 송금 확인, 귀가 택시, 감사 편지, 관리자 화면이 있습니다.
-- 총 한도와 1인 한도, 개인정보 접근 권한을 데이터베이스가 직접 지킵니다.
-
-Next.js 16 · TypeScript · Tailwind CSS 4 · Supabase · Vercel · Resend
 
 ## 시작하기
 
@@ -25,6 +65,8 @@ Claude Code, Codex 같은 코딩 에이전트로 이 폴더를 열고 이렇게 
 Node.js 20.12 이상과 [Supabase](https://supabase.com) 프로젝트가 필요합니다.
 
 ```bash
+git clone https://github.com/Marathoner-dev/openmotsun.git
+cd openmotsun
 npm ci
 npm run setup                 # .env.local을 만듭니다
 ```
@@ -65,9 +107,12 @@ npm run dev
 
 ## 공동 대표
 
-- [eunankr](https://github.com/eunankr)
-- [Marathoner-dev](https://github.com/Marathoner-dev)
+| <img src="https://github.com/eunankr.png?size=160" alt="" width="80"> | <img src="https://github.com/Marathoner-dev.png?size=160" alt="" width="80"> |
+| :---: | :---: |
+| [eunankr](https://github.com/eunankr) | [Marathoner-dev](https://github.com/Marathoner-dev) |
 
 ## 라이선스
 
 [MIT](LICENSE)
+
+<p align="center"><img src="public/brand/symbol-green.svg" alt="" width="40"></p>
