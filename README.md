@@ -63,6 +63,11 @@ npm run dev
 - [CHANGELOG.md](CHANGELOG.md): 변경 기록
 - [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
 
-## 만든 사람
+## 공동 대표
 
-[eunankr](https://github.com/eunankr) · [Marathoner-dev](https://github.com/Marathoner-dev)
+- [eunankr](https://github.com/eunankr)
+- [Marathoner-dev](https://github.com/Marathoner-dev)
+
+## 라이선스
+
+[MIT](LICENSE)
