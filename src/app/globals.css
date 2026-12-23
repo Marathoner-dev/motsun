@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* 건국대 UIS 2025의 컬러만 사용한다. 로고·엠블럼·워드마크·캐릭터는 쓰지 않는다. */
+@theme {
+  --color-*: initial;
+  --color-heritage: #00703e;
+  --color-green-10: #05433a;
+  --color-green-09: #036b3f;
+  --color-green-08: #006239;
+  --color-green-06: #00804f;
+  --color-green-05: #25895e;
+  --color-green-02: #96c8a8;
+  --color-green-01: #c8e5d6;
+  --color-white: #ffffff;
+  --color-beige: #f5f2e8;
+  --color-gray: #dfe1e1;
+  --color-ink: #1c1c1c;
+  --color-spirit: #82c0e3;
+  --color-insight: #f0c084;
+  --color-creative: #bbb3d7;
+
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-beige);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3 {
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p, li, dd {
+    text-wrap: pretty;
+  }
+  button, summary, label, select, [type="checkbox"], [type="radio"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* 흰 면과 베이지 배경 모두에서 3:1을 넘는 색. 진한 초록 면(.on-green)에서는 흰색으로 바꾼다. */
+  :focus-visible {
+    outline: 3px solid var(--color-heritage);
+    outline-offset: 2px;
+  }
+  .on-green :focus-visible {
+    outline-color: var(--color-white);
+  }
+  ::placeholder {
+    color: color-mix(in srgb, var(--color-ink) 65%, transparent);
+  }
+}
+
+/*
+ * 공통 규칙
+ *  - 면: 흰색 카드(.card)와 구분선 목록(.list) 두 가지만 쓰고 모서리는 rounded-xl, 버튼·입력칸은 rounded-lg.
+ *  - 글자: 화면 제목 .title, 구역 제목 .heading, 본문 16px, 보조 설명 .sub(15px), 작은 글씨 .note(13px).
+ *  - 누를 수 있는 것은 높이 44px 이상이고, 누르는 동안 색이 바뀐다.
+ */
+@layer components {
+  .title {
+    @apply text-2xl font-extrabold text-green-10 sm:text-[28px];
+  }
+  .heading {
+    @apply text-lg font-bold text-green-10;
+  }
+  .sub {
+    @apply text-[15px] text-ink/75;
+  }
+  .note {
+    @apply text-[13px] leading-normal text-ink/75;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-center text-base font-semibold transition-colors disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-heritage text-white hover:bg-green-08 active:bg-green-10;
+  }
+  .btn-secondary {
+    @apply border border-heritage bg-white text-heritage hover:bg-green-01/50 active:bg-green-01;
+  }
+  .btn-quiet {
+    @apply border border-ink/50 bg-white text-ink hover:bg-gray/40 active:bg-gray;
+  }
+  .link {
+    @apply font-medium text-heritage underline underline-offset-4 hover:text-green-10;
+  }
+
+  .card {
+    @apply rounded-xl border border-gray bg-white p-4 sm:p-5;
+  }
+  .list {
+    @apply divide-y divide-gray overflow-hidden rounded-xl border border-gray bg-white;
+  }
+  .row {
+    @apply block px-4 py-4 sm:px-5;
+  }
+  a.row, a.card {
+    @apply transition-colors hover:bg-green-01/25 active:bg-green-01/60;
+  }
+  /* 목록 모서리에 잘리지 않게 안쪽에 그린다. */
+  a.row:focus-visible, .list summary:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .input {
+    @apply block min-h-12 w-full rounded-lg border border-ink/55 bg-white px-3.5 py-2.5 text-base text-ink;
+  }
+  /* 브라우저마다 다른 기본 화살표 대신 icons.tsx의 down과 같은 모양(색은 ink)을 쓴다. */
+  select.input {
+    @apply appearance-none pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231c1c1c' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 9 6.5 6.5L18.5 9'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 1.25rem;
+  }
+  .chip {
+    @apply flex min-h-12 items-center justify-center rounded-lg border border-ink/55 bg-white px-3 text-center font-medium transition-colors has-checked:border-heritage has-checked:bg-green-01 has-checked:font-bold has-checked:text-green-10 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-heritage;
+  }
+  .dialog {
+    @apply w-[min(26rem,calc(100%-2rem))] rounded-xl p-5 text-ink backdrop:bg-ink/50 sm:p-6;
+  }
+
+  /* 약관·방침 본문 */
+  .prose-ko {
+    @apply space-y-4;
+  }
+  .prose-ko h2 {
+    @apply pt-6 text-lg font-bold text-green-10;
+  }
+  .prose-ko h2:first-child {
+    @apply pt-0;
+  }
+  .prose-ko ul, .prose-ko ol {
+    @apply space-y-1.5 pl-5;
+  }
+  .prose-ko ul {
+    list-style: disc;
+  }
+  .prose-ko ol {
+    list-style: decimal;
+  }
+}
